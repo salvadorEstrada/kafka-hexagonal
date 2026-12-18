@@ -1,0 +1,61 @@
+name: CI - Microservices (Java 25)
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  # 1. Detecta qué microservicios cambiaron
+  detect-changes:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.filter.outputs.changes }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            config-service:
+              - 'config-service/**'
+            gateway-service:
+              - 'gateway-service/**'
+            inventory-service:
+              - 'inventory-service/**'
+            orders-service:
+              - 'orders-service/**'
+            payments-service:
+              - 'payments-service/**'
+            product-service:
+              - 'product-service/**'
+
+  # 2. Compila y prueba solo los que cambiaron
+  build-and-test:
+    needs: detect-changes
+    if: ${{ needs.detect-changes.outputs.matrix != '[]' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        service: ${{ fromJson(needs.detect-changes.outputs.matrix) }}
+
+    defaults:
+      run:
+        working-directory: ./${{ matrix.service }}
+
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 25
+        uses: actions/setup-java@v4
+        with:
+          java-version: '25'
+          distribution: 'temurin'
+          cache: 'maven' # Cambia a 'gradle' si usas Gradle
+
+      - name: Compilar y ejecutar tests en ${{ matrix.service }}
+        # Si usas Gradle, cambia esta línea por: ./gradlew clean test
+        run: ./mvnw clean test
