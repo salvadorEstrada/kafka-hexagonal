@@ -1,0 +1,9 @@
+
+spring:
+  application:
+    name: msvc-payments
+  config:
+    import:
+      - "optional:file:.env[.properties]"
+      - "${SPRING_CONFIG_IMPORT:optional:configserver:http://localhost:8888}"
+

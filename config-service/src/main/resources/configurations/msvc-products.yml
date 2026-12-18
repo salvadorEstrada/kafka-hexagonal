@@ -1,0 +1,52 @@
+server:
+  port: 8091
+spring:
+  threads:
+    virtual:
+      enabled: true # <-- Habilita Virtual Threads nativos de Java 25 para todo Spring Boot
+
+  application:
+    name: msvc-products
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${PRODUCTS_DB_HOST:localhost}:${PRODUCTS_DB_PORT:3306}/${PRODUCTS_DB_NAME:db-products}
+    username: ${MYSQL_USER}
+    password: ${MYSQL_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: create
+    database: MYSQL
+    database-platform: org.hibernate.dialect.MySQLDialect
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      acks: all
+      properties:
+        enable.idempotence: ${ENABLE_IDEMPOTENCE_CONFIG:true}
+        linger.ms: ${LINGER_MS_CONFIG:5}
+        batch.size: ${BATCH_SIZE_CONFIG:16384}
+        max.block.ms: 3000
+        delivery.timeout.ms: 4000
+        request.timeout.ms: 2000
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+
+product:
+  kafka:
+    topic:
+      name: product-events
+      partitions: 3
+      replicas: 3
+      cleanup-policy: delete
+      retention-ms: 604800000
+      segment-ms: 86400000
+      segment-bytes: 1073741824
+      max-message-bytes: 1048576
+
+
+logging:
+  level:
+    org:
+      springframework:
+        kafka: DEBUG

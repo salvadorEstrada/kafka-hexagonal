@@ -1,0 +1,17 @@
+
+
+spring:
+  application:
+    name: msv-inventory
+  config:
+    import:
+    - "optional:file:.env[.properties]"
+    - "${SPRING_CONFIG_IMPORT:optional:configserver:http://localhost:8888}"
+
+
+
+
+
+
+
+

@@ -1,0 +1,18 @@
+
+spring:
+  application:
+    name: msvc-order
+  config:
+    import:
+    - "optional:file:.env[.properties]"
+    - "${SPRING_CONFIG_IMPORT:optional:configserver:http://localhost:8888}"
+
+
+######CONFIGURACION DE EUREKA CLIENT############
+#eureka:
+#  client:
+#    register-with-eureka: true
+#    fetch-registry: true
+#    service-url:
+#      defaultZone: ${EUREKA_SERVER_URL:http://localhost:8761/eureka/}
+

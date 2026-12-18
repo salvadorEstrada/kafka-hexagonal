@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: msvc-gateway
+  config: #servidor de configuracion
+    import: "configserver:http://config-service:8888"
+logging:
+  level:
+    org.springframework.cloud.gateway: TRACE
+    org.springframework.http.server.reactive: DEBUG

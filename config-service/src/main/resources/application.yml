@@ -1,0 +1,21 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: config-service
+  profiles:
+    active: native
+  cloud:
+    config:
+      server:
+        native:
+          # Lee la ruta desde una variable de entorno o usa una carpeta local por defecto
+          search-locations: classpath:/configurations
+
+# Opcional: Recomendado si agregaste Actuator para el healthcheck en Docker
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

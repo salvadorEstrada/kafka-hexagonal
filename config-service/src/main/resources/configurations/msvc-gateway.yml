@@ -1,0 +1,19 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: msvc-gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: product-service
+              uri: http://msvc-products:8091
+              predicates:
+                - Path=/v1/products,/v1/products/**
+
+            - id: order-service
+              uri: http://msvc-orders:8093
+              predicates:
+                - Path=/api/v1/orders,/api/v1/orders/**
