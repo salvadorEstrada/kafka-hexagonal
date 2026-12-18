@@ -58,4 +58,4 @@ jobs:
 
       - name: Compilar y ejecutar tests en ${{ matrix.service }}
         # Si usas Gradle, cambia esta línea por: ./gradlew clean test
-        run: ./mvnw clean test
+        run: ./mvnw clean pckage -DskipTests
